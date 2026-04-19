@@ -1,22 +1,23 @@
-pipeline{
-    stages{
-        stage('github clone'){
-            steps{
-                sh 'mkdir 2 tier application'
-                sh 'github clone '
-                sh 'cd '
+pipeline {
+    agent any
+
+    stages {
+        stage('GitHub Clone') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/vedingle/2-tier-project-with-jenkins-and-docker.git'
             }
         }
-        stage('docker file'){
-            steps{
+
+        stage('Docker Build') {
+            steps {
                 sh 'docker build -t machine .'
-                    }
-                                    }
-        stage('docker compose'){
-            steps{
-                sh 'docker compose up'
             }
-            steps{
+        }
+
+        stage('Docker Compose') {
+            steps {
+                sh 'docker compose up -d'
                 sh 'docker ps'
             }
         }
